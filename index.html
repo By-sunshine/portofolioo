@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byan Amrullah Pranata | Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BAP Portfolio.</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p>Hi Everyone, I'm</p>
+            <h1>Byan Amrullah Pranata</h1>
+            <p class="role">A Informatics Student</p>
+            <a href="#about" class="btn">Explore About Me</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Me</h2>
+        <div class="about-flex">
+            <div class="about-content">
+                <h3>Byan Amrullah Pranata</h3>
+                <p class="about-desc">Adalah seorang mahasiswa yang memiliki ketertarikan mendalam pada pengembangan perangkat lunak dan sistem digital. 
+                Bagi saya, pemrograman adalah tempat untuk menuangkan kreativitas dalam memecahkan masalah. 
+                Meskipun saya lebih suka membiarkan karya dan logika saya bekerja di balik layar, saya selalu terbuka untuk mempelajari hal-hal baru di industri teknologi.</p>
+                
+                <div class="tech-stack">
+                    <i class="fab fa-html5" title="HTML5"></i>
+                    <i class="fab fa-css3-alt" title="CSS3"></i>
+                    <i class="fab fa-js" title="JavaScript"></i>
+                    <i class="fab fa-node-js" title="Node.js"></i>
+                    <i class="fab fa-python" title="Python"></i>
+                    <i class="fab fa-git-alt" title="Git"></i>
+                </div>
+
+                <div class="status-tags">
+                    <span>📍 Indonesia</span>
+                    <span>💼 Open to opportunities</span>
+                    <span>🚀 Continuous Learner</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container">
+        <h2>My Gallery</h2>
+        <p class="section-subtitle">Momen, dokumentasi, dan visual perjalanan kreatif saya.</p>
+        
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Foto akan dimuat secara otomatis dari folder images/gallery -->
+        </div>
+    </section>
+
+    <script>
+        // Fungsi untuk memuat foto dari folder images/gallery
+        async function loadGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            
+            // List foto yang tersedia di folder images/gallery
+            const images = [];
+            
+            // Coba muat foto dari folder (gunakan naming convention: photo-1.jpg, photo-2.jpg, dll)
+            for (let i = 1; i <= 12; i++) {
+                const imgPath = `images/gallery/photo-${i}.jpg`;
+                // Cek ketersediaan gambar
+                const img = new Image();
+                img.onload = function() {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'gallery-item grayscale';
+                    galleryItem.innerHTML = `<img src="${imgPath}" alt="Gallery ${i}">`;
+                    galleryItem.addEventListener('click', () => {
+                        const items = galleryGrid.querySelectorAll('.gallery-item');
+                        items.forEach(item => {
+                            item.classList.add('grayscale');
+                            item.classList.remove('selected');
+                        });
+                        galleryItem.classList.remove('grayscale');
+                        galleryItem.classList.add('selected');
+                    });
+                    galleryGrid.appendChild(galleryItem);
+                };
+                img.onerror = function() {
+                    // Jika file tidak ada, lanjut ke yang berikutnya
+                };
+                img.src = imgPath;
+            }
+        }
+        
+        // Jalankan fungsi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', loadGallery);
+    </script>
+
+    <footer id="contact">
+        <h2>Let's work together</h2>
+        <p class="section-subtitle">Punya proyek menarik atau sekadar ingin menyapa? Hubungi saya di bawah ini.</p>
+        <div class="socials">
+            <a href="https://github.com/By-sunshine" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://t.me/bysunshine0" target="_blank"><i class="fab fa-telegram"></i></a>
+            <a href="https://instagram.com/byannamrllh" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:byanyt09@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 Byan Amrullah Pranata. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
